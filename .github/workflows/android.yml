@@ -1,48 +1,71 @@
-name: Gerar APK Android
+name: Gerar APK Android - NutriPlate Log
 
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 jobs:
   build:
+    name: Construir aplicativo Android
     runs-on: ubuntu-latest
+
     steps:
-      - name: Baixar repositório
+      # 1. Baixar o projeto
+      - name: Baixar repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Node
+      # 2. Configurar Node.js
+      - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - name: Instalar dependências
+      # 3. Instalar dependencias
+      - name: Instalar dependencias
         run: npm install
 
-      - name: Gerar versão web
-        run: npm run build
-
-      - name: Configurar Java
+      # 4. Configurar Java
+      - name: Configurar Java JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
 
+      # 5. Instalar Capacitor CLI
+      - name: Instalar Capacitor CLI
+        run: npm install -D @capacitor/cli@^7.4.3
+
+      # 6. Gerar versao web com Supabase
+      - name: Gerar versao web
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+
+      # 7. Adicionar plataforma Android
       - name: Adicionar Android
         run: npx cap add android
 
+      # 8. Sincronizar Capacitor
       - name: Sincronizar Capacitor
         run: npx cap sync android
 
-      - name: Gerar APK Debug
+      # 9. Gerar APK Debug
+      - name: Construir APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
-      - name: Disponibilizar APK
+      # 10. Disponibilizar APK
+      - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: nutriplate-log-debug-apk
+          name: NutriPlate-Log-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 7
