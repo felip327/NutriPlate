@@ -1,3 +1,4 @@
+
 name: Gerar APK Android - NutriPlate Log
 
 on:
@@ -50,18 +51,44 @@ jobs:
       - name: Adicionar Android
         run: npx cap add android
 
-      # 8. Sincronizar Capacitor
+      # 8. Configurar permissoes GPS
+      - name: Configurar permissoes GPS
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          content = manifest.read_text(encoding="utf-8")
+
+          permissions = [
+              '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />',
+              '    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />'
+          ]
+
+          for permission in permissions:
+              if permission not in content:
+                  content = content.replace(
+                      "<application",
+                      permission + "\n    <application",
+                      1
+                  )
+
+          manifest.write_text(content, encoding="utf-8")
+          print("Permissoes GPS adicionadas com sucesso!")
+          PY
+
+      # 9. Sincronizar Capacitor
       - name: Sincronizar Capacitor
         run: npx cap sync android
 
-      # 9. Gerar APK Debug
+      # 10. Gerar APK Debug
       - name: Construir APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      # 10. Disponibilizar APK
+      # 11. Disponibilizar APK
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
