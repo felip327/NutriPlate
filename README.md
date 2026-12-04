@@ -1,61 +1,78 @@
-# NutriPlate Log — Aluno #06
+<img width="738" height="1600" alt="WhatsApp Image 2026-12-04 at 12 07 10 (1)" src="https://github.com/user-attachments/assets/0a42d684-1880-474e-8039-630cbbe472dd" /># 🥗 NutriPlate Log
 
-Diário fotográfico de refeições e calorias desenvolvido com React, Tailwind CSS, Capacitor e Supabase.
+### Diário Fotográfico de Refeições e Calorias
 
-## Funcionalidades
-- Cadastro e login com Supabase Auth.
-- Captura de foto pela câmera ou seleção pela galeria.
-- Captura de latitude e longitude com GPS.
-- Upload da foto para o bucket `pratos-nutriciao`.
-- Registro e histórico na tabela `refeicoes_diario`.
-- Exclusão de registros do próprio usuário.
-- Solicitação de notificação local de hidratação 30 minutos após salvar.
+**Projeto Individual – Aluno #06 | SENAI**
 
-## 1. Instalar
-Requer Node.js 20 ou superior e npm.
+---
 
-```bash
-npm install
-```
+## 📌 Sobre o Projeto
 
-## 2. Configurar Supabase
-1. Crie um projeto no Supabase.
-2. Abra **Project Settings → API** e copie Project URL e anon/public key.
-3. Copie `.env.example` para `.env`.
-4. Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
-5. No SQL Editor, execute todo o arquivo `supabase/schema.sql`.
-6. Em Authentication → URL Configuration, configure a URL do app conforme seu ambiente.
+O **NutriPlate Log** é um aplicativo desenvolvido para auxiliar no acompanhamento da alimentação diária. A proposta é permitir que o usuário registre suas refeições por meio de fotografias, informe onde estava no momento do registro e acompanhe seu histórico alimentar.
 
-Nunca coloque `service_role` no frontend. Use somente a chave anon/public.
+O aplicativo utiliza recursos nativos do celular e armazenamento em nuvem para manter os registros organizados e acessíveis.
 
-## 3. Rodar no navegador
-```bash
-npm run dev
-```
+## 🎯 Objetivo
 
-A câmera, GPS e notificações devem ser testados em dispositivo ou ambiente compatível. No navegador, algumas funções nativas podem não funcionar como no APK.
+Facilitar o acompanhamento da alimentação, tornando o registro das refeições mais simples, visual e organizado por meio da tecnologia.
 
-## 4. Gerar Android localmente
-```bash
-npm run build
-npx cap add android
-npx cap sync android
-npx cap open android
-```
+## 🚀 Funcionalidades
 
-Para gerar APK debug pelo terminal:
-```bash
-cd android
-./gradlew assembleDebug
-```
+- **Login e Cadastro:** autenticação de usuários utilizando Supabase Auth.
+- **Registro de Refeições:** formulário para adicionar informações sobre a alimentação.
+- **Câmera:** captura de fotografias das refeições diretamente pelo celular.
+- **Galeria:** possibilidade de selecionar imagens já existentes no dispositivo.
+- **Geolocalização:** registro das coordenadas GPS do local da refeição.
+- **Armazenamento em Nuvem:** envio das fotografias para o Supabase Storage.
+- **Histórico:** visualização dos registros realizados pelo usuário.
+- **Notificações Locais:** lembrete de hidratação 30 minutos após registrar uma refeição.
 
-No Windows PowerShell, use `.\gradlew.bat assembleDebug`.
+## 🛠️ Tecnologias Utilizadas
 
-## 5. GitHub Actions
-O workflow `.github/workflows/android.yml` gera o APK a cada push em `main`/`master` ou manualmente. No GitHub, abra Actions, selecione o workflow e baixe o artefato `nutriplate-log-debug-apk`.
+| Tecnologia | Utilização |
+|---|---|
+| React | Desenvolvimento da interface |
+| Tailwind CSS | Estilização do aplicativo |
+| Vite | Ambiente de desenvolvimento |
+| Capacitor | Integração com recursos nativos |
+| Supabase Auth | Autenticação de usuários |
+| Supabase Database | Armazenamento dos registros |
+| Supabase Storage | Armazenamento das fotografias |
+| Git e GitHub | Versionamento do projeto |
+| GitHub Actions | Automação da geração do APK |
 
-## Observações importantes
-- O nome do bucket foi definido conforme o card: `pratos-nutriciao`.
-- O código espera as colunas `user_id`, `descricao`, `local`, `latitude`, `longitude`, `foto_url` e `created_at` na tabela `refeicoes_diario`.
-- O lembrete é agendado quando o app está instalado como aplicativo nativo. A permissão de notificações depende do Android.
-- Este pacote é uma base inicial. Configure as credenciais, execute o SQL e teste no seu dispositivo antes de entregar.
+## 📱 Imagens do Aplicativo
+
+### 1. Tela de Login e Cadastro
+
+<img width="738" height="1600" alt="WhatsApp Image 2026-12-04 at 12 07 09" src="https://github.com/user-attachments/assets/2c3babeb-fc35-4bcf-9a63-c8d7a151c999" />
+
+
+### 2. Tela Principal
+
+<img width="738" height="1600" alt="WhatsApp Image 2026-12-04 at 12 07 10 (1)" src="https://github.com/user-attachments/assets/135d2287-cdce-4481-b7ca-54e9c7c829e6" />
+
+
+### 3. Histórico de Refeições
+
+<img width="738" height="1600" alt="WhatsApp Image 2026-12-04 at 12 07 10" src="https://github.com/user-attachments/assets/401fba85-4b97-430f-a83a-7997267059af" />
+
+
+### 4. Banco de Dados Supabase
+
+<img width="953" height="340" alt="Captura de tela 2026-12-04 120821" src="https://github.com/user-attachments/assets/8386285c-da22-4f71-bbeb-28344ad0a5ba" />
+
+
+
+## 📚 Considerações Finais
+
+O desenvolvimento do NutriPlate Log foi uma oportunidade de colocar em prática os conhecimentos adquiridos durante as aulas, trabalhando com React, integração com banco de dados, autenticação, recursos nativos do celular e publicação de aplicativos Android.
+
+A proposta é utilizar a tecnologia para facilitar o acompanhamento da alimentação e incentivar uma rotina mais organizada.
+
+---
+
+**Desenvolvido por:** Aluno #06  
+**Instituição:** SENAI São Paulo  
+**Projeto:** NutriPlate Log  
+**Ano:** 2026
