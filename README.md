@@ -1,4 +1,4 @@
-<img width="738" height="1600" alt="WhatsApp Image 2026-12-04 at 12 07 10 (1)" src="https://github.com/user-attachments/assets/0a42d684-1880-474e-8039-630cbbe472dd" /># 🥗 NutriPlate Log
+# 🥗 NutriPlate Log
 
 ### Diário Fotográfico de Refeições e Calorias
 
